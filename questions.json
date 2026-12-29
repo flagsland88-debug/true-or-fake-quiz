@@ -1,0 +1,289 @@
+[
+  {
+    "statement": "The Swiss flag is square.",
+    "answer": true,
+    "explanation": "Switzerland's national flag is square, unlike nearly all rectangular national flags.",
+    "source1": "https://www.admin.ch/gov/en/start/federal-council.html",
+    "source2": "https://www.britannica.com/topic/flag-of-Switzerland"
+  },
+  {
+    "statement": "The capital of Australia is Sydney.",
+    "answer": false,
+    "explanation": "Canberra is Australia's capital; Sydney is the capital of New South Wales.",
+    "source1": "https://www.australia.com/en/facts-and-planning/about-australia/cities-and-towns.html",
+    "source2": "https://www.britannica.com/place/Canberra"
+  },
+  {
+    "statement": "The Great Wall of China is visible from the Moon with the naked eye.",
+    "answer": false,
+    "explanation": "Astronauts and space agencies explain that the Great Wall is not visible from the Moon with the unaided eye.",
+    "source1": "https://www.nasa.gov/vision/space/workinginspace/great_wall.html",
+    "source2": "https://www.britannica.com/topic/Great-Wall-of-China"
+  },
+  {
+    "statement": "The Pacific Ocean is the largest ocean on Earth.",
+    "answer": true,
+    "explanation": "The Pacific covers more area than any other ocean and is also the deepest.",
+    "source1": "https://www.noaa.gov/jetstream/ocean/pacific",
+    "source2": "https://www.britannica.com/place/Pacific-Ocean"
+  },
+  {
+    "statement": "The youngest U.S. president to take office was Theodore Roosevelt.",
+    "answer": true,
+    "explanation": "At age 42, Theodore Roosevelt became president after William McKinley's assassination; John F. Kennedy was younger when first elected.",
+    "source1": "https://www.whitehouse.gov/about-the-white-house/presidents/theodore-roosevelt/",
+    "source2": "https://www.senate.gov/about/officers-staff/vice-president/VP_Theodore_Roosevelt.htm"
+  },
+  {
+    "statement": "Canada has fewer lakes than every other country combined.",
+    "answer": false,
+    "explanation": "Canada has by far more lakes and lake area than almost every country; this statement reverses that fact.",
+    "source1": "https://natural-resources.canada.ca/maps-tools-and-publications/maps/geographical-names-canada/water-names",
+    "source2": "https://www.worldatlas.com/articles/countries-with-the-most-lakes-in-the-world.html"
+  },
+  {
+    "statement": "The flag of Nepal is rectangular.",
+    "answer": false,
+    "explanation": "Nepal's flag consists of two joined triangular pennants and is the world's only national flag that is not rectangular or square.",
+    "source1": "https://www.britannica.com/topic/flag-of-Nepal",
+    "source2": "https://www.government.is/publications/national-symbols/"
+  },
+  {
+    "statement": "The Sahara is the largest desert in the world overall.",
+    "answer": false,
+    "explanation": "Antarctica is the largest desert overall; the Sahara is the largest hot desert.",
+    "source1": "https://www.britannica.com/place/Sahara-desert-Africa",
+    "source2": "https://earthobservatory.nasa.gov/features/Deserts"
+  },
+  {
+    "statement": "The Nile flows through the capital city Khartoum.",
+    "answer": true,
+    "explanation": "The Blue Nile and the White Nile meet at Khartoum, where they form the main Nile.",
+    "source1": "https://www.britannica.com/place/Nile-River",
+    "source2": "https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth"
+  },
+  {
+    "statement": "The Japanese flag features a red circle on a white field.",
+    "answer": true,
+    "explanation": "The Nisshoki, or Hinomaru, has a crimson sun-disc centered on a white field.",
+    "source1": "https://www.japan.go.jp/japan/flagandanthem/",
+    "source2": "https://www.britannica.com/topic/flag-of-Japan"
+  },
+  {
+    "statement": "The United States flag has 51 stars.",
+    "answer": false,
+    "explanation": "The United States flag has 50 stars, representing 50 states.",
+    "source1": "https://www.whitehouse.gov/about-the-white-house/the-constitution/",
+    "source2": "https://www.si.edu/object/flag-united-states:hmsg-1981.1"
+  },
+  {
+    "statement": "The national flag of Germany has three horizontal stripes.",
+    "answer": true,
+    "explanation": "Germany's flag consists of three equal horizontal bands: black, red, and gold.",
+    "source1": "https://www.bundesregierung.de/breg-en/federal-government/flags",
+    "source2": "https://www.britannica.com/topic/flag-of-Germany"
+  },
+  {
+    "statement": "Luxembourg and the Netherlands have identical national flags.",
+    "answer": false,
+    "explanation": "Both use red-white-blue horizontal tricolors, but their colors and proportions differ.",
+    "source1": "https://luxembourg.public.lu/en/society-and-culture/political-system/national-symbols.html",
+    "source2": "https://www.government.nl/topics/dutch-national-symbols/contents/the-dutch-flag"
+  },
+  {
+    "statement": "The capital of Canada is Toronto.",
+    "answer": false,
+    "explanation": "Ottawa is Canada's capital, while Toronto is the capital of Ontario.",
+    "source1": "https://www.canada.ca/en/canadian-heritage/services/canadian-symbols-alphabetical-list.html",
+    "source2": "https://www.britannica.com/place/Ottawa"
+  },
+  {
+    "statement": "Antarctica is entirely inside the Arctic Circle.",
+    "answer": false,
+    "explanation": "Antarctica surrounds the South Pole and lies within the Antarctic Circle, not the Arctic Circle.",
+    "source1": "https://www.usgs.gov/faqs/where-antarctica",
+    "source2": "https://www.britannica.com/place/Antarctica"
+  },
+  {
+    "statement": "The equator passes through Ecuador.",
+    "answer": true,
+    "explanation": "Ecuador takes its name from the equator, which crosses the country.",
+    "source1": "https://www.igepn.edu.ec/",
+    "source2": "https://www.britannica.com/place/Ecuador"
+  },
+  {
+    "statement": "Brazil shares a border with every South American country.",
+    "answer": false,
+    "explanation": "Brazil borders 10 South American countries, but not Chile or Ecuador.",
+    "source1": "https://www.ibge.gov.br/en/geosciences/geophysical-data/geophysical-data/20031-border-data.html",
+    "source2": "https://www.britannica.com/place/Brazil"
+  },
+  {
+    "statement": "Mount Everest is on the border of Nepal and China.",
+    "answer": true,
+    "explanation": "Mount Everest's summit is on the international border between Nepal and China.",
+    "source1": "https://www.nepalmountainmuseum.com/mount-everest",
+    "source2": "https://www.britannica.com/place/Mount-Everest"
+  },
+  {
+    "statement": "The Danube flows through four European capitals.",
+    "answer": true,
+    "explanation": "The Danube passes through Vienna, Bratislava, Budapest, and Belgrade.",
+    "source1": "https://www.danubecommission.org/dc/",
+    "source2": "https://www.britannica.com/place/Danube-River"
+  },
+  {
+    "statement": "Madagascar is an island nation in the Indian Ocean.",
+    "answer": true,
+    "explanation": "Madagascar is a large island country off southeastern Africa in the Indian Ocean.",
+    "source1": "https://www.cia.gov/the-world-factbook/countries/madagascar/",
+    "source2": "https://www.britannica.com/place/Madagascar"
+  },
+  {
+    "statement": "The first person to orbit Earth was Yuri Gagarin.",
+    "answer": true,
+    "explanation": "Yuri Gagarin orbited Earth aboard Vostok 1 on 12 April 1961.",
+    "source1": "https://www.nasa.gov/history/spaceflight-missions/",
+    "source2": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/History_of_spaceflight"
+  },
+  {
+    "statement": "The Roman Empire existed before the Athenian democracy.",
+    "answer": false,
+    "explanation": "Athenian democracy emerged around 508 BCE, several centuries before the Roman Empire began in 27 BCE.",
+    "source1": "https://www.britannica.com/place/ancient-Rome",
+    "source2": "https://www.britannica.com/topic/Athenian-democracy"
+  },
+  {
+    "statement": "A year on Venus is shorter than one Venusian day.",
+    "answer": true,
+    "explanation": "Venus takes about 225 Earth days to orbit the Sun but about 243 Earth days to rotate once.",
+    "source1": "https://solarsystem.nasa.gov/planets/venus/in-depth/",
+    "source2": "https://www.britannica.com/place/Venus-planet"
+  },
+  {
+    "statement": "Humans have exactly 300 bones in the adult body.",
+    "answer": false,
+    "explanation": "A typical adult skeleton contains 206 bones, though some people have minor anatomical variations.",
+    "source1": "https://www.niams.nih.gov/health-topics/bone-health-and-osteoporosis",
+    "source2": "https://www.britannica.com/science/human-skeleton"
+  },
+  {
+    "statement": "The Great Pyramid of Giza was built by the ancient Egyptians.",
+    "answer": true,
+    "explanation": "The Great Pyramid was commissioned by Pharaoh Khufu and built by ancient Egyptians in the 26th century BCE.",
+    "source1": "https://egymonuments.gov.eg/",
+    "source2": "https://www.britannica.com/topic/Pyramids-of-Giza"
+  },
+  {
+    "statement": "The official name of Turkey is Turkiye.",
+    "answer": true,
+    "explanation": "Türkiye is the official English spelling adopted by Turkey for international use in 2022.",
+    "source1": "https://www.un.org/geospatial/content/member-states",
+    "source2": "https://www.britannica.com/place/Turkey"
+  },
+  {
+    "statement": "Bananas grow on trees.",
+    "answer": false,
+    "explanation": "Banana plants are giant herbaceous flowering plants, and their trunks are formed by tightly packed leaf bases.",
+    "source1": "https://www.britannica.com/plant/banana",
+    "source2": "https://www.kew.org/plants/banana"
+  },
+  {
+    "statement": "The moon has a permanent dark side.",
+    "answer": false,
+    "explanation": "The Moon has a far side that is never seen from Earth, but it receives sunlight and is not permanently dark.",
+    "source1": "https://science.nasa.gov/moon/facts/",
+    "source2": "https://www.britannica.com/place/Moon"
+  },
+  {
+    "statement": "Octopuses have two hearts.",
+    "answer": false,
+    "explanation": "Octopuses have three hearts: two branchial hearts and one systemic heart.",
+    "source1": "https://ocean.si.edu/ocean-life/invertebrates/octopus",
+    "source2": "https://www.britannica.com/animal/octopus-mollusk"
+  },
+  {
+    "statement": "The adult human heart has four chambers.",
+    "answer": true,
+    "explanation": "The heart has two atria and two ventricles.",
+    "source1": "https://www.nhlbi.nih.gov/health/heart",
+    "source2": "https://www.britannica.com/science/heart"
+  },
+  {
+    "statement": "The Eiffel Tower is taller in summer than in winter.",
+    "answer": true,
+    "explanation": "Thermal expansion can make the iron tower grow by more than 15 centimeters in heat.",
+    "source1": "https://www.toureiffel.paris/en/the-monument/history",
+    "source2": "https://www.britannica.com/topic/Eiffel-Tower"
+  },
+  {
+    "statement": "A goldfish has a memory span of only three seconds.",
+    "answer": false,
+    "explanation": "Goldfish can learn routines and remember information for much longer than three seconds.",
+    "source1": "https://www.sciencedaily.com/releases/2008/02/080219145949.htm",
+    "source2": "https://www.rspca.org.uk/adviceandwelfare/pet/fish"
+  },
+  {
+    "statement": "Lightning never strikes the same place twice.",
+    "answer": false,
+    "explanation": "Lightning can strike the same location repeatedly; tall objects are especially frequent targets.",
+    "source1": "https://www.weather.gov/safety/lightning-facts",
+    "source2": "https://www.britannica.com/science/lightning-meteorology"
+  },
+  {
+    "statement": "New York City was the first capital of the United States.",
+    "answer": true,
+    "explanation": "New York City served as the first capital under the Constitution and hosted the first Congress.",
+    "source1": "https://www.nps.gov/feha/learn/historyculture/the-first-capital.htm",
+    "source2": "https://www.whitehouse.gov/about-the-white-house/"
+  },
+  {
+    "statement": "Japan is made up of 47 prefectures.",
+    "answer": true,
+    "explanation": "Japan has 43 prefectures, two urban prefectures, one circuit, and one metropolis, for 47 prefectural subdivisions.",
+    "source1": "https://www.japan.go.jp/japan/regions/",
+    "source2": "https://www.britannica.com/place/Japan"
+  },
+  {
+    "statement": "Vatican City is the smallest country in the world by area.",
+    "answer": true,
+    "explanation": "Vatican City covers about 0.49 square kilometers, making it the smallest sovereign state.",
+    "source1": "https://www.vatican.va/content/vatican/en.html",
+    "source2": "https://www.britannica.com/place/Vatican-City"
+  },
+  {
+    "statement": "The Declaration of Independence was signed on July 4, 1776.",
+    "answer": false,
+    "explanation": "Congress adopted the Declaration on July 4, but most delegates signed it on August 2, 1776.",
+    "source1": "https://www.archives.gov/founding-docs/declaration",
+    "source2": "https://www.nps.gov/inde/learn/historyculture/declaration-signing.htm"
+  },
+  {
+    "statement": "The ancient Olympics were held in Athens.",
+    "answer": false,
+    "explanation": "The ancient Olympic Games were held at Olympia, not Athens.",
+    "source1": "https://olympics.com/ioc/ancient-olympic-games",
+    "source2": "https://www.britannica.com/sports/Olympic-Games"
+  },
+  {
+    "statement": "Iceland has no native mosquito species.",
+    "answer": true,
+    "explanation": "Iceland is notably free of native mosquitoes, while a few may arrive temporarily.",
+    "source1": "https://en.ni.is/",
+    "source2": "https://www.britannica.com/place/Iceland"
+  },
+  {
+    "statement": "The Amazon River has no bridges crossing it.",
+    "answer": true,
+    "explanation": "The Amazon itself has no bridges across its main channel, largely because of sparse road networks and remote terrain.",
+    "source1": "https://earthobservatory.nasa.gov/world-of-change/AmazonDrought",
+    "source2": "https://www.britannica.com/place/Amazon-River"
+  },
+  {
+    "statement": "The International Space Station completes exactly one orbit every 24 hours.",
+    "answer": false,
+    "explanation": "The ISS completes about 16 orbits per day, with each orbit taking roughly 90 minutes.",
+    "source1": "https://www.nasa.gov/international-space-station/",
+    "source2": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station"
+  }
+]
