@@ -20,12 +20,19 @@ def validate(selected):
     report = load_json(FACT_CHECK)
     if len(report) != len(selected):
         raise RuntimeError("BLOCKER: fact_check.json does not cover every selected question.")
+    if [item.get("statement") for item in report] != [
+        item["statement"] for item in selected
+    ]:
+        raise RuntimeError("BLOCKER: fact_check.json does not match the selected questions.")
     failures = [
         item for item in report
-        if item.get("status") != "PASS" or not item.get("reason")
+        if item.get("status") != "PASS"
+        or not item.get("reason")
+        or len(item.get("sources", [])) != 2
+        or any(not source.get("opened") for source in item.get("sources", []))
     ]
     if failures:
-        raise RuntimeError("BLOCKER: selected questions are not all PASS.")
+        raise RuntimeError("BLOCKER: questions are not all independently source-checked PASS.")
 
 
 def titles(format_name, count):
@@ -73,9 +80,16 @@ def main():
 
     count = 5 if args.format == "short" else 36
     questions = load_json(ROOT / "questions.json")
-    if len(questions) < count:
-        raise RuntimeError(f"BLOCKER: need {count} questions.")
-    selected = questions[:count]
+    report = load_json(FACT_CHECK) if FACT_CHECK.exists() else []
+    if len(report) != count:
+        raise RuntimeError(f"BLOCKER: need {count} fact-check records.")
+    by_statement = {question["statement"]: question for question in questions}
+    try:
+        selected = [by_statement[item["statement"]] for item in report]
+    except KeyError as exc:
+        raise RuntimeError(
+            f"BLOCKER: fact_check.json references a missing question: {exc.args[0]}"
+        ) from exc
     validate(selected)
 
     destination = Path("/ready") / args.date / args.format

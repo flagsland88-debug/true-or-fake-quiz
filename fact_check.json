@@ -1,0 +1,77 @@
+[
+  {
+    "statement": "The Swiss flag is square.",
+    "status": "BLOCKED",
+    "reason": "The cited pages could not be opened in the current environment, so neither source has been independently checked.",
+    "sources": [
+      {
+        "url": "https://www.admin.ch/gov/en/start/federal-council.html",
+        "opened": false
+      },
+      {
+        "url": "https://www.britannica.com/topic/flag-of-Switzerland",
+        "opened": false
+      }
+    ]
+  },
+  {
+    "statement": "The Japanese flag features a red circle on a white field.",
+    "status": "BLOCKED",
+    "reason": "The cited pages could not be opened in the current environment, so neither source has been independently checked.",
+    "sources": [
+      {
+        "url": "https://www.japan.go.jp/japan/flagandanthem/",
+        "opened": false
+      },
+      {
+        "url": "https://www.britannica.com/topic/flag-of-Japan",
+        "opened": false
+      }
+    ]
+  },
+  {
+    "statement": "The United States flag has 51 stars.",
+    "status": "BLOCKED",
+    "reason": "The cited pages could not be opened in the current environment, so neither source has been independently checked.",
+    "sources": [
+      {
+        "url": "https://www.whitehouse.gov/about-the-white-house/the-constitution/",
+        "opened": false
+      },
+      {
+        "url": "https://www.si.edu/object/flag-united-states:hmsg-1981.1",
+        "opened": false
+      }
+    ]
+  },
+  {
+    "statement": "The national flag of Germany has three horizontal stripes.",
+    "status": "BLOCKED",
+    "reason": "The cited pages could not be opened in the current environment, so neither source has been independently checked.",
+    "sources": [
+      {
+        "url": "https://www.bundesregierung.de/breg-en/federal-government/flags",
+        "opened": false
+      },
+      {
+        "url": "https://www.britannica.com/topic/flag-of-Germany",
+        "opened": false
+      }
+    ]
+  },
+  {
+    "statement": "The flag of Nepal is rectangular.",
+    "status": "BLOCKED",
+    "reason": "The cited pages could not be opened in the current environment, so neither source has been independently checked.",
+    "sources": [
+      {
+        "url": "https://www.britannica.com/topic/flag-of-Nepal",
+        "opened": false
+      },
+      {
+        "url": "https://www.government.is/publications/national-symbols/",
+        "opened": false
+      }
+    ]
+  }
+]

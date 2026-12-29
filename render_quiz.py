@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 
 ASSETS = Path("/assets")
@@ -30,7 +30,19 @@ def check_fact_passes(questions):
     report = load_json(FACT_CHECK)
     if len(report) != len(questions):
         raise RuntimeError("BLOCKER: fact_check.json does not cover every question.")
-    failures = [item for item in report if item.get("status") != "PASS"]
+    question_statements = [item["statement"] for item in questions]
+    report_statements = [item.get("statement") for item in report]
+    if report_statements != question_statements:
+        raise RuntimeError(
+            "BLOCKER: fact_check.json question order/content does not match the selected questions."
+        )
+    failures = [
+        item for item in report
+        if item.get("status") != "PASS"
+        or not item.get("reason")
+        or len(item.get("sources", [])) != 2
+        or any(not source.get("opened") for source in item.get("sources", []))
+    ]
     if failures:
         raise RuntimeError("BLOCKER: one or more questions are FAIL. Video generation stopped.")
 
@@ -53,11 +65,15 @@ def require_asset_manifest():
                 raise RuntimeError(
                     f"BLOCKER: invalid /assets license entry in {kind}: {item}"
                 )
-            file_path = ASSETS / item["file"]
+            if not item["license"].strip() or not item["source"].strip():
+                raise RuntimeError(f"BLOCKER: missing license/source for {item}.")
+            file_path = (ASSETS / item["file"]).resolve()
+            if ASSETS.resolve() not in file_path.parents:
+                raise RuntimeError(f"BLOCKER: asset must be inside /assets: {item['file']}")
             if not file_path.is_file():
                 raise RuntimeError(f"BLOCKER: missing approved asset: {file_path}")
-    if not data["music"]:
-        raise RuntimeError("BLOCKER: /assets has no licensed music.")
+    if not data["images"]:
+        raise RuntimeError("BLOCKER: /assets has no licensed image.")
     return data
 
 
@@ -99,8 +115,14 @@ def wrap(draw, text, text_font, width):
     return "\n".join(lines)
 
 
-def render_card(path, width, height, lines, accent=None):
-    image = Image.new("RGB", (width, height), "#101820")
+def render_card(path, width, height, lines, accent=None, background=None):
+    if background:
+        source = Image.open(background).convert("RGB")
+        image = ImageOps.fit(source, (width, height), method=Image.Resampling.LANCZOS)
+        overlay = Image.new("RGBA", (width, height), (5, 12, 20, 118))
+        image = Image.alpha_composite(image.convert("RGBA"), overlay).convert("RGB")
+    else:
+        image = Image.new("RGB", (width, height), "#101820")
     draw = ImageDraw.Draw(image)
     draw.rectangle((0, 0, width, height), fill="#101820")
     if accent:
@@ -131,17 +153,24 @@ def make_segment(card_paths, segment_path, duration, music):
     command = [
         "ffmpeg", "-y",
         "-loop", "1", "-framerate", "30", "-i", str(temp_card),
-        "-stream_loop", "-1", "-i", str(music),
+    ]
+    if music:
+        command.extend(["-stream_loop", "-1", "-i", str(music)])
+    command.extend([
         "-t", str(duration),
         "-c:v", "libx264", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "192k",
-        "-shortest",
-        str(segment_path),
-    ]
+    ])
+    if music:
+        command.extend(["-c:a", "aac", "-b:a", "192k", "-shortest"])
+    else:
+        command.append("-an")
+    command.append(str(segment_path))
     run(command)
 
 
-def render_question_segment(question, number, width, height, workdir, music, durations):
+def render_question_segment(
+    question, number, width, height, workdir, music, background, durations
+):
     statement = question["statement"]
     explanation = question["explanation"]
     check_english_spelling(statement + " " + explanation)
@@ -156,7 +185,7 @@ def render_question_segment(question, number, width, height, workdir, music, dur
     ]
     for phase, lines, accent in cards:
         card = workdir / f"{number:03d}_{phase}.jpg"
-        render_card(card, width, height, lines, accent)
+        render_card(card, width, height, lines, accent, background)
         segment = workdir / f"{number:03d}_{phase}.mp4"
         duration = durations[phase]
         make_segment([card], segment, duration, music)
@@ -185,17 +214,24 @@ def main():
     expected = 5 if short else 36
     width, height = (1080, 1920) if short else (1920, 1080)
 
-    questions = load_json(ROOT / "questions.json")
-    if len(questions) < expected:
+    all_questions = load_json(ROOT / "questions.json")
+    report = load_json(FACT_CHECK) if FACT_CHECK.exists() else []
+    by_statement = {question["statement"]: question for question in all_questions}
+    if len(report) != expected:
         raise RuntimeError(
-            f"BLOCKER: need {expected} questions; questions.json has {len(questions)}."
+            f"BLOCKER: need {expected} fact-check records; fact_check.json has {len(report)}."
         )
-    selected = questions[:expected]
+    try:
+        selected = [by_statement[item["statement"]] for item in report]
+    except KeyError as exc:
+        raise RuntimeError(
+            f"BLOCKER: fact_check.json references a missing question: {exc.args[0]}"
+        ) from exc
     check_fact_passes(selected)
     manifest = require_asset_manifest()
 
-    music_entry = manifest["music"][0]
-    music = ASSETS / music_entry["file"]
+    music = ASSETS / manifest["music"][0]["file"] if manifest["music"] else None
+    background = ASSETS / manifest["images"][0]["file"]
     durations = {
         "statement": 4,
         "countdown": 5,
@@ -210,7 +246,8 @@ def main():
         for number, question in enumerate(selected, 1):
             segments.append(
                 render_question_segment(
-                    question, number, width, height, workdir, music, durations
+                    question, number, width, height, workdir, music, background,
+                    durations
                 )
             )
         concat = workdir / "video_concat.txt"
@@ -249,6 +286,7 @@ def main():
             height,
             [("TRUE or FAKE?", 92 if width == 1080 else 110, "white"),
              (selected[0]["statement"], 52 if width == 1080 else 64, "#F5C542")],
+            background=background,
         )
         print(json.dumps({
             "output": str(final),
